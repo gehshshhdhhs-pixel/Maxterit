@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxter-Travel — Nhịp Sóng Phương Nam &amp; Du Lịch 3 Miền</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --river-deep: #0f4c5c;
+            --river-teal: #1d7874;
+        }
+
+        body {
+            color: #163244;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(238, 247, 249, 0.86), rgba(238, 247, 249, 0.92)),
+                url("https://bizweb.dktcdn.net/100/052/508/themes/1143292/assets/real-cheoxuong-ts-06.jpg?1791224902275");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .travel-navbar {
+            background: linear-gradient(90deg, rgba(15, 76, 92, 0.96) 0%, rgba(29, 120, 116, 0.96) 100%);
+            border-radius: 16px;
+            --bs-navbar-color: rgba(255, 255, 255, 0.9);
+            --bs-navbar-hover-color: #ffffff;
+            --bs-navbar-active-color: #ffffff;
+            --bs-navbar-brand-color: #ffffff;
+            --bs-navbar-brand-hover-color: #ffffff;
+        }
+
+        .brand-logo-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-slogan {
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.1;
+        }
+
+        .hero-river {
+            background-image:
+                linear-gradient(135deg, rgba(15, 76, 92, 0.84) 0%, rgba(29, 120, 116, 0.78) 55%, rgba(42, 157, 143, 0.76) 100%),
+                url("https://bizweb.dktcdn.net/100/052/508/themes/1143292/assets/real-cheoxuong-ts-06.jpg?1791224902275");
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            color: #ffffff;
+        }
+
+        .tour-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 8px 24px rgba(15, 76, 92, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 76, 92, 0.14);
+        }
+
+        .tour-card img { height: 200px; object-fit: cover; }
+        .detail-hero-img { height: 220px; width: 100%; object-fit: cover; border-radius: 14px; }
+        .surface-panel { background-color: rgba(255, 255, 255, 0.96); border-radius: 16px; }
+        #paymentHistoryBody tr:not(#emptyHistoryRow) { cursor: pointer; }
+
+        #qrCanvas {
+            width: 210px;
+            height: 210px;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 10px;
+            border: 1px solid #d9e6ea;
+        }
+
+        footer {
+            background-color: rgba(15, 54, 66, 0.96);
+            color: rgba(255, 255, 255, 0.88);
+            border-radius: 18px 18px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container pb-4">
+        <!-- Navbar -->
+        <nav class="navbar navbar-dark mt-3 navbar-expand-lg travel-navbar px-3 py-2 shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2 py-0 me-3" href="#">
+                    <span class="brand-logo-box" aria-hidden="true">
+                        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="18" cy="18" r="15.5" stroke="#A8DADC" stroke-width="1.6" stroke-opacity="0.7"/>
+                            <path d="M18 5.5L20.1 10.2L18 9.2L15.9 10.2L18 5.5Z" fill="#FFD166"/>
+                            <path d="M7.5 20.5H28.5L25.4 25.4H10.6L7.5 20.5Z" fill="#FFD166"/>
+                            <path d="M18 11.2L23.2 18.8H18V11.2Z" fill="#FFFFFF"/>
+                            <path d="M5.5 28.5C8.5 26.8 11.5 26.8 14.5 28.5C17.5 30.2 20.5 30.2 23.5 28.5C26 27.1 28.2 27.1 30.5 28.5"
+                                  stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="d-flex flex-column">
+                        <span class="fw-bold fs-6">Maxter-Travel</span>
+                        <span class="brand-slogan">Nhịp sóng phương Nam — Khám phá 3 miền</span>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#maxterNav" aria-controls="maxterNav" aria-expanded="false" aria-label="Chuyển đổi điều hướng">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="maxterNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Trang chủ</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Điểm đến 3 miền</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#tours" onclick="filterRegion('south')">Miền Nam (11 gói)</a></li>
+                                <li><a class="dropdown-item" href="#tours" onclick="filterRegion('central')">Miền Trung &amp; Tây Nguyên (8 gói)</a></li>
+                                <li><a class="dropdown-item" href="#tours" onclick="filterRegion('north')">Miền Bắc (6 gói)</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="openTourDetailModal(event, 'da-nang-hoi-an')">Đà Nẵng — Hội An — Bà Nà</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="openTourDetailModal(event, 'ha-long')">Vịnh Hạ Long — Du thuyền</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="openTourDetailModal(event, 'phu-quoc')">Phú Quốc — Hòn Thơm</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link fw-semibold text-warning" href="#" onclick="openBookingModal(event)">Đặt tour</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#lich-su-thanh-toan">Lịch sử giao dịch</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-warning btn-sm fw-semibold px-3 rounded-pill" onclick="openBookingModal(event)">Đặt tour ngay</button>
+                        <button type="button" id="loginBtn" class="btn btn-outline-light btn-sm fw-semibold px-3 rounded-pill" onclick="openLoginModal()">Đăng nhập</button>
+                        <div id="userProfileMenu" class="dropdown d-none">
+                            <button class="btn btn-light btn-sm fw-semibold rounded-pill dropdown-toggle d-flex align-items-center gap-2 px-2 py-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span id="profileAvatarWrap" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold overflow-hidden" style="width:24px;height:24px;font-size:0.72rem;">
+                                    <img id="profileAvatarImg" src="" alt="Avatar" class="w-100 h-100 d-none" style="object-fit:cover;">
+                                    <span id="profileAvatarBadge">MA</span>
+                                </span>
+                                <span id="profileNameLabel" class="pe-1">MaxterITseo</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                <li><h6 class="dropdown-header" id="profileEmailHeader">gehshshhdhhs@gmail.com</h6></li>
+                                <li><h6 class="dropdown-header" id="profileIdHeader">CCCD: — · SĐT: 0794424177</h6></li>
+                                <li><button class="dropdown-item" type="button" onclick="openLoginModal()">Chỉnh sửa hồ sơ</button></li>
+                                <li><a class="dropdown-item" href="#lich-su-thanh-toan">Bill &amp; lịch sử giao dịch</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><button class="dropdown-item text-danger" type="button" onclick="logoutProfile()">Đăng xuất</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero-river p-4 p-md-5 mt-4 shadow-sm">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-light text-dark mb-3 px-3 py-2 rounded-pill">25 hành trình trọn gói — Bắc · Trung · Tây Nguyên · Nam</span>
+                    <h1 class="display-5 fw-bold mb-3">Du lịch Việt Nam trọn gói cùng Maxter-Travel</h1>
+                    <p class="lead mb-4 opacity-90">
+                        Đã đăng nhập hồ sơ <strong>MaxterITseo</strong> → nhập riêng CCCD &amp; SĐT → thanh toán mã QR → bấm lịch sử xem bill thanh toán.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#tours" class="btn btn-warning fw-semibold px-4 py-2 rounded-pill">Xem tất cả gói tour</a>
+                        <button type="button" class="btn btn-outline-light px-4 py-2 rounded-pill" onclick="openBookingModal(event)">Đặt tour ngay</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-dark bg-opacity-50 rounded-4 p-4 border border-light border-opacity-25">
+                        <h2 class="h5 fw-bold mb-2">Quy trình đặt tour</h2>
+                        <ul class="small mb-0 vstack gap-2 ps-3">
+                            <li>Hồ sơ mặc định: <strong>MaxterITseo</strong></li>
+                            <li>Điền riêng <strong>Số CCCD</strong> &amp; <strong>Số điện thoại</strong></li>
+                            <li>Chuyển QR → bấm lịch sử xem <strong>bill thanh toán</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tour Cards + Filter -->
+        <section id="tours" class="mt-5">
+            <div class="surface-panel p-4 shadow-sm mb-4">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-1">Các gói du lịch Việt Nam</h2>
+                        <p class="text-muted small mb-0" id="tourCountLabel">Đang hiển thị 25 gói tour</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 region-btn active" data-region="all" onclick="filterRegion('all')">Tất cả</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 region-btn" data-region="south" onclick="filterRegion('south')">Miền Nam</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 region-btn" data-region="central" onclick="filterRegion('central')">Miền Trung &amp; Tây Nguyên</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 region-btn" data-region="north" onclick="filterRegion('north')">Miền Bắc</button>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <input type="search" id="tourSearchInput" class="form-control" placeholder="Tìm theo điểm đến, tỉnh/thành hoặc số ngày (VD: Đà Lạt, Hạ Long, Cà Mau, 2 ngày)..." oninput="renderVietnamTourGrid()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4" id="toursGrid"></div>
+        </section>
+
+        <!-- Lịch sử giao dịch -->
+        <section id="lich-su-thanh-toan" class="mt-5">
+            <div class="surface-panel p-4 p-md-5 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h2 class="fw-bold mb-1">Lịch sử giao dịch</h2>
+                        <p class="text-muted small mb-0">Bấm vào bất kỳ giao dịch nào để mở <strong>bill thanh toán</strong> chi tiết</p>
+                    </div>
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <select id="historySortSelect" class="form-select form-select-sm rounded-pill" style="width:auto;" onchange="renderPaymentsTable()">
+                            <option value="desc">Mới nhất trước</option>
+                            <option value="asc">Cũ nhất trước</option>
+                        </select>
+                        <span class="badge bg-success-subtle text-success-emphasis px-3 py-2 rounded-pill" id="paymentCountBadge">0 giao dịch</span>
+                        <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" onclick="exportPaymentsCsv()">Xuất CSV</button>
+                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="clearPaymentsHistory()">Xóa lịch sử</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Mã GD</th>
+                                <th>Số CCCD</th>
+                                <th>Số điện thoại</th>
+                                <th>Gói du lịch</th>
+                                <th>Số khách</th>
+                                <th>Tổng tiền</th>
+                                <th>Bill</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHistoryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-5 p-4 text-center">
+            <div class="fw-bold fs-6">Maxter-Travel</div>
+            <div class="small opacity-75">Nhịp sóng phương Nam — Khám phá 3 miền Việt Nam</div>
+        </footer>
+    </div>
+
+    <!-- Modal Đăng nhập tài khoản -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pt-4 px-4 pb-2">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0">Đăng nhập tài khoản khách hàng</h5>
+                        <p class="text-muted small mb-0">Tự động điền CCCD &amp; SĐT khi đặt tour, lưu avatar trên menu</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <form id="loginProfileForm" class="modal-body px-4 pb-4" onsubmit="submitLoginProfile(event)">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ảnh đại diện (PNG / JPG / WEBP)</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <img id="profileAvatarPreview" src="" alt="Xem trước avatar" class="rounded-circle border d-none" style="width:56px;height:56px;object-fit:cover;">
+                            <div id="profileAvatarFallback" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold" style="width:56px;height:56px;font-size:1rem;">MA</div>
+                            <div class="flex-grow-1">
+                                <input type="file" class="form-control form-control-sm" id="profileAvatarFile" accept="image/png,image/jpeg,image/webp" onchange="handleAvatarFileChange(event)">
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <small class="text-muted" id="avatarFileHint">Tự động chuẩn hóa 256×256</small>
+                                    <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" onclick="clearAvatarSelection()">Xóa ảnh</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="profileFullName" class="form-label fw-semibold">Họ và tên / Tên hồ sơ <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="profileFullName" required oninput="updateAvatarPreview(draftAvatarDataUrl, this.value)">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label for="profileCccd" class="form-label fw-semibold">Số CCCD (12 số)</label>
+                            <input type="text" inputmode="numeric" maxlength="12" class="form-control" id="profileCccd" pattern="^\d{12}$">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="profilePhone" class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" inputmode="numeric" maxlength="11" class="form-control" id="profilePhone" required pattern="^0\d{9,10}$">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="profileEmail" class="form-label fw-semibold">Email (tùy chọn)</label>
+                        <input type="email" class="form-control" id="profileEmail">
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary fw-semibold rounded-pill px-4">Lưu &amp; đăng nhập</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chi tiết tour -->
+    <div class="modal fade" id="tourDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pt-4 px-4 pb-2">
+                    <div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-1" id="detailDurationBadge"></span>
+                        <h5 class="modal-title fw-bold fs-4 mb-0" id="tourDetailModalLabel"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <img id="detailImage" src="" alt="" class="detail-hero-img mb-3">
+                    <div class="row g-3 mb-3 small">
+                        <div class="col-sm-4"><div class="p-3 rounded-3 bg-light h-100"><div class="text-muted">Khởi hành</div><div class="fw-semibold" id="detailDeparture"></div></div></div>
+                        <div class="col-sm-4"><div class="p-3 rounded-3 bg-light h-100"><div class="text-muted">Phương tiện / Trải nghiệm</div><div class="fw-semibold" id="detailBoat"></div></div></div>
+                        <div class="col-sm-4"><div class="p-3 rounded-3 bg-light h-100"><div class="text-muted">Giá trọn gói / khách</div><div class="fw-bold text-danger fs-6" id="detailPrice"></div></div></div>
+                    </div>
+                    <h6 class="fw-bold mb-2">Giới thiệu hành trình</h6>
+                    <p class="text-muted small mb-3" id="detailSummary"></p>
+                    <h6 class="fw-bold mb-2">Lịch trình dự kiến</h6>
+                    <ul class="list-group list-group-flush small mb-3" id="detailItinerary"></ul>
+                    <h6 class="fw-bold mb-2">Trọn gói bao gồm</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-4" id="detailIncludes"></div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" id="detailBookNowBtn" class="btn btn-warning fw-semibold rounded-pill px-4">Đặt gói du lịch này →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Đặt Tour -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <div>
+                        <h5 class="modal-title fw-bold">Đặt tour trọn gói du lịch</h5>
+                        <p class="text-muted small mb-0" id="bookingStepSubtitle">Bước 1/2: Nhập riêng số CCCD &amp; số điện thoại</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body px-4 pb-4">
+                    <div id="bookingStep1">
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label for="cccdInput" class="form-label fw-semibold">Số CCCD (12 số) <span class="text-danger">*</span></label>
+                                <input type="text" inputmode="numeric" maxlength="12" class="form-control" id="cccdInput" placeholder="VD: 079204001234">
+                                <div class="invalid-feedback">Vui lòng nhập đúng 12 chữ số CCCD.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phoneInput" class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                                <input type="tel" inputmode="numeric" maxlength="11" class="form-control" id="phoneInput" placeholder="VD: 0794424177">
+                                <div class="invalid-feedback">Vui lòng nhập SĐT hợp lệ (10–11 số, bắt đầu bằng 0).</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="tourSelect" class="form-label fw-semibold">Chọn gói du lịch</label>
+                                <select class="form-select" id="tourSelect" onchange="updatePricePreview()"></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="guestCountInput" class="form-label fw-semibold">Số khách</label>
+                                <input type="number" class="form-control" id="guestCountInput" min="1" max="300" value="1" oninput="updatePricePreview()">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Tạm tính</label>
+                                <div class="form-control bg-light fw-bold text-danger" id="bookingPricePreview">0đ</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+                            <button type="button" class="btn btn-warning fw-semibold rounded-pill px-4" onclick="proceedToQrPayment()">Chuyển sang thanh toán QR →</button>
+                        </div>
+                    </div>
+
+                    <div id="bookingStep2" class="d-none mt-3">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-5 text-center">
+                                <canvas id="qrCanvas" width="210" height="210" aria-label="Mã QR thanh toán"></canvas>
+                                <div class="small text-muted mt-2">Quét mã QR bằng app ngân hàng / ví</div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="p-3 rounded-3 bg-light small vstack gap-2">
+                                    <div class="d-flex justify-content-between"><span>Mã giao dịch:</span><strong id="qrCodeLabel">—</strong></div>
+                                    <div class="d-flex justify-content-between"><span>Số CCCD:</span><strong id="qrCccdLabel">—</strong></div>
+                                    <div class="d-flex justify-content-between"><span>Số điện thoại:</span><strong id="qrPhoneLabel">—</strong></div>
+                                    <div class="d-flex justify-content-between"><span>Gói du lịch:</span><strong id="qrTourLabel">—</strong></div>
+                                    <div class="d-flex justify-content-between"><span>Số khách:</span><strong id="qrGuestsLabel">—</strong></div>
+                                    <hr class="my-1">
+                                    <div class="d-flex justify-content-between fs-6"><span>Tổng thanh toán:</span><strong class="text-danger" id="qrAmountLabel">0đ</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between flex-wrap gap-2 mt-4">
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="backToBookingStep1()">← Sửa CCCD / SĐT</button>
+                            <button type="button" class="btn btn-success fw-semibold rounded-pill px-4" onclick="confirmQrPaymentSuccess()">Tôi đã chuyển khoản (Thành công)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bill thanh toán -->
+    <div class="modal fade" id="billModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pt-4 px-4 pb-2">
+                    <div>
+                        <span class="badge bg-success-subtle text-success-emphasis rounded-pill mb-1" id="billStatusBadge">Đã thanh toán QR</span>
+                        <h5 class="modal-title fw-bold mb-0">Bill thanh toán giao dịch</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body px-4 pb-3 small" id="billModalBody"></div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4 d-flex justify-content-between">
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="window.print()">In bill</button>
+                        <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" id="downloadBillBtn">Tải bill (.txt)</button>
+                    </div>
+                    <button type="button" class="btn btn-dark btn-sm rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PAYMENTS_KEY = 'maxter_travel_qr_payments_v1';
+        const PROFILE_KEY = 'maxter_travel_profile_v1';
+        const FALLBACK_TOUR_IMAGE = 'https://bizweb.dktcdn.net/100/052/508/themes/1143292/assets/real-cheoxuong-ts-06.jpg?1791224902275';
+
+        const DEFAULT_PROFILE = {
+            fullName: 'MaxterITseo',
+            email: 'gehshshhdhhs@gmail.com',
+            cccd: '',
+            phone: '0794424177',
+            avatar: ''
+        };
+
+        const TOUR_IMAGE_MAP = {
+            'tra-su': './images/images%20(1).jpg',
+            'chau-doc': './images/images%20(2).jpg',
+            'soc-trang': './images/images%20(3).jpg',
+            'ca-mau': './images/images%20(4).jpg',
+            'rach-gia': './images/images%20(5).jpg',
+            'phu-quoc': './images/images%20(6).jpg',
+            'vung-tau': './images/images%20(7).jpg',
+            'con-dao': './images/images%20(8).jpg',
+            'ben-tre': './images/images%20(9).jpg',
+            'my-tho': './images/images%20(10).jpg',
+            'cai-rang': './images/images%20(11).jpg',
+            'da-lat': './images/images%20(12).jpg',
+            'nha-trang': './images/images%20(13).jpg',
+            'phu-yen': './images/images%20(14).jpg',
+            'quy-nhon': './images/images%20(15).jpg',
+            'da-nang-hoi-an': './images/images%20(16).jpg',
+            'hue': './images/images%20(17).jpg',
+            'quang-binh': './images/images%20(18).jpg',
+            'tay-nguyen': './images/images%20(19).jpg',
+            'ha-noi-ninh-binh': './images/images%20(20).jpg',
+            'ha-long': './images/images%20(21).jpg',
+            'cat-ba': './images/images%20(22).jpg',
+          
+        };
+
+        const TOURS = {
+            'tra-su': { title: 'Rừng tràm Trà Sư — An Giang', region: 'south', duration: '2 ngày 1 đêm', price: 2150000, departure: 'TP.HCM / Cần Thơ', boat: 'Xuồng ba lá & cầu tre', summary: 'Đi xuồng xuyên rừng tràm xanh mướt, cầu tre xuyên rừng và tháp quan sát.', itinerary: ['Ngày 1: Khởi hành đi Châu Đốc, tham quan rừng tràm Trà Sư.', 'Ngày 2: Check-in cầu tre, thưởng thức đặc sản miền Tây.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống', 'Vé tham quan'] },
+            'chau-doc': { title: 'Châu Đốc — Núi Sam & làng bè sông Hậu', region: 'south', duration: '2 ngày 1 đêm', price: 1990000, departure: 'TP.HCM', boat: 'Tàu tham quan làng bè', summary: 'Làng bè nuôi cá trên sông Hậu, ngắm hoàng hôn Núi Sam và đặc sản mắm.', itinerary: ['Ngày 1: Tham quan làng bè sông Hậu, viếng Miếu Bà.', 'Ngày 2: Ngắm bình minh Núi Sam, mua sắm đặc sản.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống', 'HDV'] },
+            'soc-trang': { title: 'Sóc Trăng — Chùa Dơi & lễ hội sông nước', region: 'south', duration: '2 ngày 1 đêm', price: 1790000, departure: 'Cần Thơ / TP.HCM', boat: 'Ghe ngo & sông nước', summary: 'Văn hóa Khmer đặc sắc, chùa cổ, bún nước lèo và bánh pía.', itinerary: ['Ngày 1: Chùa Dơi, chùa Đất Sét, ẩm thực địa phương.', 'Ngày 2: Trải nghiệm sông nước và về lại.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống'] },
+            'ca-mau': { title: 'Đất Mũi Cà Mau — Rừng đước & hải đăng', region: 'south', duration: '3 ngày 2 đêm', price: 3250000, departure: 'TP.HCM', boat: 'Cano xuyên rừng ngập mặn', summary: 'Chạm cực Nam Tổ quốc, cột mốc Đất Mũi và hải sản bãi bồi.', itinerary: ['Ngày 1: Di chuyển về Cà Mau.', 'Ngày 2: Cột mốc Đất Mũi, rừng đước, hải đăng.', 'Ngày 3: Tham quan và trở về.'], includes: ['Xe & cano', 'Khách sạn', 'Ăn uống'] },
+            'rach-gia': { title: 'Rạch Giá — Biển Tây & quần đảo Nam Du', region: 'south', duration: '3 ngày 2 đêm', price: 3690000, departure: 'Rạch Giá / TP.HCM', boat: 'Tàu cao tốc & cano đảo', summary: 'Tàu cao tốc khám phá Hòn Lơn, bãi Mến và BBQ hải sản.', itinerary: ['Ngày 1: Tàu cao tốc ra Nam Du.', 'Ngày 2: Tham quan Hòn Mấu, Hòn Ngang, BBQ.', 'Ngày 3: Trở về đất liền.'], includes: ['Vé tàu cao tốc', 'Homestay/Resort', 'BBQ hải sản'] },
+            'phu-quoc': { title: 'Phú Quốc — Hòn Thơm & vịnh Ngọc', region: 'south', duration: '4 ngày 3 đêm', price: 4850000, departure: 'TP.HCM / Hà Nội', boat: 'Cáp treo & cano Nam đảo', summary: 'Nghỉ dưỡng đảo ngọc, cano Nam đảo, lặn ngắm san hô.', itinerary: ['Ngày 1-2: Khám phá Bắc đảo & Sunset.', 'Ngày 3: Cáp treo Hòn Thơm, lặn san hô.', 'Ngày 4: Mua sắm & kết thúc.'], includes: ['Resort', 'Cáp treo', 'Ăn sáng', 'Tour đảo'] },
+            'vung-tau': { title: 'Vũng Tàu — Mũi Nghinh Phong & Bãi Sau', region: 'south', duration: '2 ngày 1 đêm', price: 1290000, departure: 'TP.HCM', boat: 'Dạo biển ven bờ', summary: 'Nghỉ dưỡng biển gần Sài Gòn, ngắm hoàng hôn Mũi Nghinh Phong.', itinerary: ['Ngày 1: Mũi Nghinh Phong, tắm biển Bãi Sau.', 'Ngày 2: Tượng Chúa Kitô, hải sản & về TP.HCM.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống'] },
+            'con-dao': { title: 'Côn Đảo — Vịnh Đầm Tre & rừng nguyên sinh', region: 'south', duration: '3 ngày 2 đêm', price: 4950000, departure: 'TP.HCM / Cần Thơ', boat: 'Tàu / cano vịnh đảo', summary: 'Biển đảo hoang sơ, lặn san hô và di tích lịch sử.', itinerary: ['Ngày 1: Tham quan hệ thống di tích.', 'Ngày 2: Vịnh Đầm Tre, rừng nguyên sinh.', 'Ngày 3: Tự do tắm biển & về.'], includes: ['Vé di chuyển', 'Khách sạn', 'Ăn uống'] },
+            'ben-tre': { title: 'Bến Tre — Miệt vườn & sông Tiền', region: 'south', duration: '1 ngày', price: 890000, departure: 'TP.HCM', boat: 'Tắc rán & xuồng chèo', summary: 'Tản bộ vườn trái cây, xưởng kẹo dừa và nghe đờn ca tài tử.', itinerary: ['Sáng: Sông Tiền, lò kẹo dừa.', 'Chiều: Xuồng chèo rạch dừa nước & về.'], includes: ['Xe & tàu', 'Ăn trưa', 'HDV'] },
+            'my-tho': { title: 'Mỹ Tho — Cù lao Thới Sơn', region: 'south', duration: '1 ngày', price: 850000, departure: 'TP.HCM', boat: 'Tàu du lịch sông Tiền', summary: 'Trải nghiệm miệt vườn, mật ong hoa nhãn và trái cây theo mùa.', itinerary: ['Sáng: Cù lao Thới Sơn, uống trà mật ong.', 'Chiều: Tham quan chùa Vĩnh Tràng.'], includes: ['Xe & tàu', 'Ăn trưa', 'Vé tham quan'] },
+            'cai-rang': { title: 'Cần Thơ — Chợ nổi Cái Răng', region: 'south', duration: '2 ngày 1 đêm', price: 1650000, departure: 'TP.HCM', boat: 'Ghe máy bình minh', summary: 'Ăn sáng trên sông, khám phá nét văn hóa giao thương miền Tây.', itinerary: ['Ngày 1: Nhà cổ Bình Thủy, bến Ninh Kiều.', 'Ngày 2: Chợ nổi Cái Răng lúc bình minh.'], includes: ['Xe & ghe', 'Khách sạn', 'Ăn uống'] },
+            'da-lat': { title: 'Đà Lạt — Đồi chè Cầu Đất & rừng thông', region: 'central', duration: '3 ngày 2 đêm', price: 2650000, departure: 'TP.HCM', boat: 'Xe cao nguyên', summary: 'Săn mây Cầu Đất, hồ Tuyền Lâm và cà phê cao nguyên.', itinerary: ['Ngày 1: Hồ Tuyền Lâm, đường hầm điêu khắc.', 'Ngày 2: Săn mây Cầu Đất, vườn hoa.', 'Ngày 3: Mua sắm & về.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn sáng'] },
+            'nha-trang': { title: 'Nha Trang — Vịnh san hô & đảo Hòn Mun', region: 'central', duration: '3 ngày 2 đêm', price: 2990000, departure: 'TP.HCM', boat: 'Cano 3 đảo', summary: 'Vịnh biển đẹp, tắm bùn khoáng và cano 3 đảo.', itinerary: ['Ngày 1: Tháp Bà Ponagar, tắm bùn.', 'Ngày 2: Cano Hòn Mun, lặn ngắm san hô.', 'Ngày 3: Tự do & trở về.'], includes: ['Khách sạn', 'Cano đảo', 'Ăn uống'] },
+            'phu-yen': { title: 'Phú Yên — Gành Đá Đĩa & bãi Xép', region: 'central', duration: '3 ngày 2 đêm', price: 2890000, departure: 'Quy Nhơn / TP.HCM', boat: 'Xe ven biển', summary: 'Cột đá bazan, hải đăng Mũi Điện và ẩm thực biển.', itinerary: ['Ngày 1: Gành Đá Đĩa, đầm Ô Loan.', 'Ngày 2: Bãi Xép, Mũi Điện.', 'Ngày 3: Kết thúc hành trình.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống'] },
+            'quy-nhon': { title: 'Quy Nhơn — Kỳ Co, Eo Gió & tháp Chăm', region: 'central', duration: '3 ngày 2 đêm', price: 2950000, departure: 'TP.HCM / Hà Nội', boat: 'Cano Kỳ Co', summary: 'Biển Nhơn Lý, Eo Gió và di sản Chăm Pa.', itinerary: ['Ngày 1: Ghềnh Ráng, Tháp Đôi.', 'Ngày 2: Cano Kỳ Co, đi bộ Eo Gió.', 'Ngày 3: Khởi hành về.'], includes: ['Khách sạn', 'Cano', 'Ăn uống'] },
+            'da-nang-hoi-an': { title: 'Đà Nẵng — Hội An — Bà Nà (4N3Đ)', region: 'central', duration: '4 ngày 3 đêm', price: 4190000, departure: 'TP.HCM / Hà Nội', boat: 'Cáp treo Bà Nà', summary: 'Phố cổ Hội An, Sơn Trà và núi Bà Nà.', itinerary: ['Ngày 1: Bán đảo Sơn Trà, biển Mỹ Khê.', 'Ngày 2: Bà Nà Hills, Cầu Vàng.', 'Ngày 3: Phố cổ Hội An.', 'Ngày 4: Kết thúc.'], includes: ['Khách sạn', 'Vé Bà Nà', 'Ăn uống'] },
+            'hue': { title: 'Cố đô Huế — Đại Nội & sông Hương', region: 'central', duration: '3 ngày 2 đêm', price: 3150000, departure: 'Đà Nẵng / Hà Nội', boat: 'Thuyền rồng sông Hương', summary: 'Di tích Cố đô, lăng tẩm và nhã nhạc cung đình.', itinerary: ['Ngày 1: Đại Nội Huế, chùa Thiên Mụ.', 'Ngày 2: Lăng Minh Mạng, Khải Định.', 'Ngày 3: Chợ Đông Ba & về.'], includes: ['Khách sạn', 'Thuyền rồng', 'Ăn uống'] },
+            'quang-binh': { title: 'Quảng Bình — Phong Nha & động Thiên Đường', region: 'central', duration: '3 ngày 2 đêm', price: 3450000, departure: 'Hà Nội / Huế', boat: 'Thuyền sông Son', summary: 'Hang động thạch nhũ và suối nước Moọc.', itinerary: ['Ngày 1: Động Thiên Đường.', 'Ngày 2: Phong Nha, suối nước Moọc.', 'Ngày 3: Kết thúc.'], includes: ['Khách sạn', 'Vé hang động', 'Ăn uống'] },
+            'tay-nguyen': { title: 'Buôn Ma Thuột — Thác Dray Nur & buôn làng', region: 'central', duration: '3 ngày 2 đêm', price: 2790000, departure: 'TP.HCM', boat: 'Xe cao nguyên', summary: 'Văn hóa cồng chiêng, thác nước và cà phê Tây Nguyên.', itinerary: ['Ngày 1: Bảo tàng Thế giới Cà phê.', 'Ngày 2: Thác Dray Nur, buôn Jun.', 'Ngày 3: Trở về.'], includes: ['Xe đưa đón', 'Khách sạn', 'Ăn uống'] },
+            'ha-noi-ninh-binh': { title: 'Hà Nội — Tràng An & Tam Cốc', region: 'north', duration: '3 ngày 2 đêm', price: 3390000, departure: 'Hà Nội', boat: 'Đò nan Tràng An', summary: 'Phố cổ Hà Nội kết hợp non nước Tràng An, Hang Múa.', itinerary: ['Ngày 1: Phố cổ, Hồ Gươm.', 'Ngày 2: Tràng An, Hang Múa.', 'Ngày 3: Kết thúc.'], includes: ['Khách sạn', 'Vé đò', 'Ăn uống'] },
+            'ha-long': { title: 'Vịnh Hạ Long — Du thuyền ngủ đêm', region: 'north', duration: '2 ngày 1 đêm', price: 2850000, departure: 'Hà Nội', boat: 'Du thuyền vịnh', summary: 'Ngủ đêm trên vịnh di sản, kayak và hang Sửng Sốt.', itinerary: ['Ngày 1: Lên du thuyền, kayak, tắm biển.', 'Ngày 2: Hang Sửng Sốt & về bến.'], includes: ['Du thuyền', 'Cabin', 'Trọn gói ăn'] },
+            'cat-ba': { title: 'Cát Bà — Vịnh Lan Hạ & rừng quốc gia', region: 'north', duration: '3 ngày 2 đêm', price: 3290000, departure: 'Hải Phòng / Hà Nội', boat: 'Tàu vịnh Lan Hạ', summary: 'Đảo ngọc miền Bắc với làng chài Việt Hải.', itinerary: ['Ngày 1: Vịnh Lan Hạ.', 'Ngày 2: Rừng quốc gia, làng chài Việt Hải.', 'Ngày 3: Trở về.'], includes: ['Tàu tham quan', 'Khách sạn', 'Ăn uống'] },
+            
+        };
+
+        Object.entries(TOUR_IMAGE_MAP).forEach(([key, imgSrc]) => {
+            if (TOURS[key]) TOURS[key].image = imgSrc;
+        });
+
+        let currentRegion = 'all';
+        let detailModalInstance = null;
+        let bookingModalInstance = null;
+        let loginModalInstance = null;
+        let billModalInstance = null;
+        let pendingOrder = null;
+        let draftAvatarDataUrl = '';
+        let currentProfile = loadProfile();
+        let payments = loadPayments();
+
+        function loadPayments() {
+            try {
+                const raw = localStorage.getItem(PAYMENTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function savePayments() {
+            localStorage.setItem(PAYMENTS_KEY, JSON.stringify(payments));
+        }
+
+        function loadProfile() {
+            try {
+                const raw = localStorage.getItem(PROFILE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') return parsed;
+                }
+            } catch {
+                // Fallback to default profile
+            }
+            const seeded = { ...DEFAULT_PROFILE };
+            saveProfile(seeded);
+            return seeded;
+        }
+
+        function saveProfile(profile) {
+            if (profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+            else localStorage.removeItem(PROFILE_KEY);
+        }
+
+        function formatVnd(amount) {
+            return Number(amount || 0).toLocaleString('vi-VN') + 'đ';
+        }
+
+        function filterRegion(region) {
+            currentRegion = region;
+            document.querySelectorAll('.region-btn').forEach((btn) => {
+                const active = btn.dataset.region === region;
+                btn.classList.toggle('btn-primary', active);
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('btn-outline-primary', !active);
+            });
+            renderVietnamTourGrid();
+        }
+
+        function handleTourImgError(imgEl, slug, title) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = '1';
+            console.warn('Không tải được ảnh tour:', slug, title, imgEl.getAttribute('src'));
+            imgEl.src = FALLBACK_TOUR_IMAGE;
+            const badge = imgEl.parentElement?.querySelector('.img-missing-badge');
+            if (badge) badge.classList.remove('d-none');
+        }
+
+        function renderVietnamTourGrid() {
+            const grid = document.getElementById('toursGrid');
+            const label = document.getElementById('tourCountLabel');
+            const q = (document.getElementById('tourSearchInput')?.value || '').trim().toLowerCase();
+
+            const entries = Object.entries(TOURS).filter(([, t]) => {
+                const matchRegion = currentRegion === 'all' || t.region === currentRegion;
+                const matchQuery = !q || `${t.title} ${t.duration} ${t.summary}`.toLowerCase().includes(q);
+                return matchRegion && matchQuery;
+            });
+
+            if (label) label.textContent = `Đang hiển thị ${entries.length} gói tour`;
+
+            grid.innerHTML = entries.map(([slug, t]) => {
+                const imgSrc = TOUR_IMAGE_MAP[slug] || t.image || FALLBACK_TOUR_IMAGE;
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card tour-card h-100" onclick="openTourDetailModal(event, '${slug}')">
+                            <div class="position-relative">
+                                <img src="${imgSrc}" class="card-img-top w-100" alt="${t.title}" onerror="handleTourImgError(this, '${slug}', '${t.title.replace(/'/g, "\\'")}')">
+                                <span class="img-missing-badge d-none badge text-bg-warning position-absolute top-0 end-0 m-2">Thiếu ảnh gốc</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
+                                    <span>${t.duration}</span>
+                                    <span class="fw-bold text-danger">${formatVnd(t.price)} / khách</span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">${t.title}</h5>
+                                <p class="card-text text-muted small flex-grow-1">${t.summary}</p>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill flex-grow-1" onclick="openTourDetailModal(event, '${slug}')">Xem thông tin gói</button>
+                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="openBookingModal(event, '${slug}')">Đặt</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openTourDetailModal(event, slug) {
+            if (event) event.preventDefault();
+            const tour = TOURS[slug];
+            if (!tour) return;
+
+            document.getElementById('detailDurationBadge').textContent = tour.duration;
+            document.getElementById('tourDetailModalLabel').textContent = tour.title;
+            const imgEl = document.getElementById('detailImage');
+            imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = FALLBACK_TOUR_IMAGE; };
+            imgEl.src = TOUR_IMAGE_MAP[slug] || tour.image || FALLBACK_TOUR_IMAGE;
+            imgEl.alt = tour.title;
+
+            document.getElementById('detailDeparture').textContent = tour.departure;
+            document.getElementById('detailBoat').textContent = tour.boat;
+            document.getElementById('detailPrice').textContent = formatVnd(tour.price);
+            document.getElementById('detailSummary').textContent = tour.summary;
+            document.getElementById('detailItinerary').innerHTML = tour.itinerary.map((x) => `<li class="list-group-item px-0">${x}</li>`).join('');
+            document.getElementById('detailIncludes').innerHTML = tour.includes.map((x) => `<span class="badge bg-light text-dark border px-3 py-2">${x}</span>`).join('');
+            document.getElementById('detailBookNowBtn').onclick = () => {
+                detailModalInstance?.hide();
+                openBookingModal(null, slug);
+            };
+
+            detailModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('tourDetailModal'));
+            detailModalInstance.show();
+        }
+
+        function getInitials(name) {
+            const parts = (name || 'MA').trim().split(/\s+/).slice(-2);
+            return parts.map((w) => w[0]?.toUpperCase() || '').join('') || 'MA';
+        }
+
+        function applyProfileToUi() {
+            const loginBtn = document.getElementById('loginBtn');
+            const menu = document.getElementById('userProfileMenu');
+            if (!currentProfile) {
+                loginBtn.classList.remove('d-none');
+                menu.classList.add('d-none');
+                return;
+            }
+
+            loginBtn.classList.add('d-none');
+            menu.classList.remove('d-none');
+            document.getElementById('profileNameLabel').textContent = currentProfile.fullName || 'MaxterITseo';
+            document.getElementById('profileEmailHeader').textContent = currentProfile.email || 'gehshshhdhhs@gmail.com';
+            document.getElementById('profileIdHeader').textContent = `CCCD: ${currentProfile.cccd || '—'} · SĐT: ${currentProfile.phone || '—'}`;
+
+            const navImg = document.getElementById('profileAvatarImg');
+            const navBadge = document.getElementById('profileAvatarBadge');
+            if (currentProfile.avatar) {
+                navImg.src = currentProfile.avatar;
+                navImg.classList.remove('d-none');
+                navBadge.classList.add('d-none');
+            } else {
+                navImg.classList.add('d-none');
+                navBadge.classList.remove('d-none');
+                navBadge.textContent = getInitials(currentProfile.fullName);
+            }
+        }
+
+        function openLoginModal() {
+            const base = currentProfile || DEFAULT_PROFILE;
+            draftAvatarDataUrl = base.avatar || '';
+            document.getElementById('profileFullName').value = base.fullName || '';
+            document.getElementById('profileCccd').value = base.cccd || '';
+            document.getElementById('profilePhone').value = base.phone || '';
+            document.getElementById('profileEmail').value = base.email || '';
+            const fileInput = document.getElementById('profileAvatarFile');
+            if (fileInput) fileInput.value = '';
+            updateAvatarPreview(draftAvatarDataUrl, base.fullName || '');
+
+            loginModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('loginModal'));
+            loginModalInstance.show();
+        }
+
+        function handleAvatarFileChange(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 256;
+                    canvas.height = 256;
+                    const ctx = canvas.getContext('2d');
+                    const side = Math.min(img.width, img.height);
+                    const sx = (img.width - side) / 2;
+                    const sy = (img.height - side) / 2;
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+                    draftAvatarDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    updateAvatarPreview(draftAvatarDataUrl, document.getElementById('profileFullName')?.value || '');
+                };
+                img.src = String(reader.result || '');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAvatarSelection() {
+            draftAvatarDataUrl = '';
+            const input = document.getElementById('profileAvatarFile');
+            if (input) input.value = '';
+            updateAvatarPreview('', document.getElementById('profileFullName')?.value || '');
+        }
+
+        function updateAvatarPreview(dataUrl, fullName) {
+            const img = document.getElementById('profileAvatarPreview');
+            const fallback = document.getElementById('profileAvatarFallback');
+            if (fallback) fallback.textContent = getInitials(fullName);
+            if (dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('d-none');
+                fallback.classList.add('d-none');
+            } else {
+                img.classList.add('d-none');
+                fallback.classList.remove('d-none');
+            }
+        }
+
+        function submitLoginProfile(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('profileFullName').value.trim();
+            const cccd = document.getElementById('profileCccd').value.trim();
+            const phone = document.getElementById('profilePhone').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+
+            currentProfile = { fullName, cccd, phone, email, avatar: draftAvatarDataUrl };
+            saveProfile(currentProfile);
+            applyProfileToUi();
+
+            document.getElementById('cccdInput').value = cccd;
+            document.getElementById('phoneInput').value = phone;
+
+            loginModalInstance?.hide();
+        }
+
+        function logoutProfile() {
+            currentProfile = null;
+            saveProfile(null);
+            applyProfileToUi();
+        }
+
+        function openBookingModal(event, preselectSlug) {
+            if (event) event.preventDefault();
+            const select = document.getElementById('tourSelect');
+            select.innerHTML = Object.entries(TOURS)
+                .map(([slug, t]) => `<option value="${slug}">${t.title} — ${formatVnd(t.price)}</option>`)
+                .join('');
+            if (preselectSlug && TOURS[preselectSlug]) select.value = preselectSlug;
+
+            if (currentProfile) {
+                if (!document.getElementById('cccdInput').value && currentProfile.cccd) {
+                    document.getElementById('cccdInput').value = currentProfile.cccd;
+                }
+                if (!document.getElementById('phoneInput').value && currentProfile.phone) {
+                    document.getElementById('phoneInput').value = currentProfile.phone;
+                }
+            }
+
+            backToBookingStep1();
+            updatePricePreview();
+            bookingModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('bookingModal'));
+            bookingModalInstance.show();
+        }
+
+        function backToBookingStep1() {
+            document.getElementById('bookingStep1').classList.remove('d-none');
+            document.getElementById('bookingStep2').classList.add('d-none');
+            document.getElementById('bookingStepSubtitle').textContent = 'Bước 1/2: Nhập riêng số CCCD & số điện thoại';
+        }
+
+        function updatePricePreview() {
+            const slug = document.getElementById('tourSelect')?.value;
+            const guests = Math.max(1, parseInt(document.getElementById('guestCountInput')?.value || '1', 10));
+            const unitPrice = TOURS[slug]?.price || 0;
+            const preview = document.getElementById('bookingPricePreview');
+            if (preview) preview.textContent = formatVnd(unitPrice * guests);
+        }
+
+        function drawQrPattern(canvas, payloadText) {
+            const ctx = canvas.getContext('2d');
+            const size = 21;
+            const cell = Math.floor(canvas.width / size);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            let hash = 2166136261;
+            for (let i = 0; i < payloadText.length; i++) {
+                hash ^= payloadText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            const drawFinder = (ox, oy) => {
+                ctx.fillStyle = '#0f4c5c';
+                ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = '#0f4c5c';
+                ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+            };
+            drawFinder(0, 0);
+            drawFinder(size - 7, 0);
+            drawFinder(0, size - 7);
+
+            ctx.fillStyle = '#163244';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const inFinder = (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8);
+                    if (inFinder) continue;
+                    const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 31 + c * 17)) & 1;
+                    if (bit) ctx.fillRect(c * cell, r * cell, cell - 1, cell - 1);
+                }
+            }
+        }
+
+        function proceedToQrPayment() {
+            const cccdEl = document.getElementById('cccdInput');
+            const phoneEl = document.getElementById('phoneInput');
+            const cccd = (cccdEl.value || '').trim();
+            const phone = (phoneEl.value || '').trim();
+            const slug = document.getElementById('tourSelect').value;
+            const guests = Math.max(1, parseInt(document.getElementById('guestCountInput').value || '1', 10));
+            const tour = TOURS[slug];
+
+            const cccdOk = /^\d{12}$/.test(cccd);
+            const phoneOk = /^0\d{9,10}$/.test(phone);
+
+            cccdEl.classList.toggle('is-invalid', !cccdOk);
+            phoneEl.classList.toggle('is-invalid', !phoneOk);
+            if (!cccdOk || !phoneOk || !tour) return;
+
+            const total = tour.price * guests;
+            const code = 'MT' + Date.now().toString().slice(-6);
+            pendingOrder = {
+                code,
+                cccd,
+                phone,
+                customerName: currentProfile?.fullName || DEFAULT_PROFILE.fullName,
+                customerEmail: currentProfile?.email || DEFAULT_PROFILE.email,
+                slug,
+                tourTitle: tour.title,
+                guests,
+                total,
+                status: 'Thành công (QR)'
+            };
+
+            document.getElementById('qrCodeLabel').textContent = code;
+            document.getElementById('qrCccdLabel').textContent = cccd;
+            document.getElementById('qrPhoneLabel').textContent = phone;
+            document.getElementById('qrTourLabel').textContent = tour.title;
+            document.getElementById('qrGuestsLabel').textContent = `${guests} khách`;
+            document.getElementById('qrAmountLabel').textContent = formatVnd(total);
+
+            drawQrPattern(document.getElementById('qrCanvas'), `${code}|${cccd}|${phone}|${total}`);
+
+            document.getElementById('bookingStep1').classList.add('d-none');
+            document.getElementById('bookingStep2').classList.remove('d-none');
+            document.getElementById('bookingStepSubtitle').textContent = 'Bước 2/2: Quét mã QR thanh toán';
+        }
+
+        function confirmQrPaymentSuccess() {
+            if (!pendingOrder) return;
+            const now = new Date();
+            const record = {
+                ...pendingOrder,
+                timestamp: now.getTime(),
+                timeText: now.toLocaleString('vi-VN')
+            };
+
+            payments.unshift(record);
+            savePayments();
+            renderPaymentsTable();
+
+            pendingOrder = null;
+            bookingModalInstance?.hide();
+            document.getElementById('lich-su-thanh-toan')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderPaymentsTable() {
+            const tbody = document.getElementById('paymentHistoryBody');
+            const badge = document.getElementById('paymentCountBadge');
+            const sortDir = document.getElementById('historySortSelect')?.value || 'desc';
+
+            const sorted = [...payments].sort((a, b) =>
+                sortDir === 'asc' ? (a.timestamp || 0) - (b.timestamp || 0) : (b.timestamp || 0) - (a.timestamp || 0)
+            );
+
+            if (badge) badge.textContent = `${sorted.length} giao dịch`;
+            if (!sorted.length) {
+                tbody.innerHTML = '<tr id="emptyHistoryRow"><td colspan="8" class="text-center text-muted py-4">Chưa có giao dịch thanh toán QR nào.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sorted.map((p) => `
+                <tr onclick="openBillModal('${p.code}')">
+                    <td class="small text-muted">${p.timeText}</td>
+                    <td class="fw-semibold font-monospace">${p.code}</td>
+                    <td class="font-monospace">${p.cccd}</td>
+                    <td class="font-monospace">${p.phone}</td>
+                    <td>${p.tourTitle}</td>
+                    <td>${p.guests}</td>
+                    <td class="fw-bold text-danger">${formatVnd(p.total)}</td>
+                    <td><button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="event.stopPropagation(); openBillModal('${p.code}')">Xem bill</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function openBillModal(code) {
+            const p = payments.find((x) => x.code === code);
+            if (!p) return;
+
+            const unitPrice = p.guests > 0 ? Math.round(p.total / p.guests) : p.total;
+            const badge = document.getElementById('billStatusBadge');
+            if (badge) badge.textContent = p.status || 'Thành công (QR)';
+
+            document.getElementById('billModalBody').innerHTML = `
+                <div class="p-3 rounded-3 border bg-white">
+                    <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
+                        <div>
+                            <div class="fw-bold fs-6 text-uppercase">Maxter-Travel</div>
+                            <div class="text-muted" style="font-size:0.78rem;">Biên lai xác nhận thanh toán QR</div>
+                        </div>
+                        <span class="badge text-bg-success px-2 py-1">PAID</span>
+                    </div>
+
+                    <div class="vstack gap-2">
+                        <div class="d-flex justify-content-between"><span class="text-muted">Mã giao dịch:</span><strong class="font-monospace">${p.code}</strong></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Thời gian:</span><strong>${p.timeText}</strong></div>
+                        ${p.customerName ? `<div class="d-flex justify-content-between"><span class="text-muted">Hồ sơ:</span><strong>${p.customerName}</strong></div>` : ''}
+                        ${p.customerEmail ? `<div class="d-flex justify-content-between"><span class="text-muted">Gmail:</span><strong>${p.customerEmail}</strong></div>` : ''}
+                        <div class="d-flex justify-content-between"><span class="text-muted">Số CCCD:</span><strong class="font-monospace">${p.cccd}</strong></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Số điện thoại:</span><strong class="font-monospace">${p.phone}</strong></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Gói du lịch:</span><strong class="text-end">${p.tourTitle}</strong></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Đơn giá / khách:</span><span>${formatVnd(unitPrice)}</span></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Số khách:</span><strong>${p.guests}</strong></div>
+                        <hr class="my-1">
+                        <div class="d-flex justify-content-between fs-6">
+                            <span class="fw-semibold">Tổng thanh toán:</span>
+                            <strong class="text-danger">${formatVnd(p.total)}</strong>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const dlBtn = document.getElementById('downloadBillBtn');
+            if (dlBtn) {
+                dlBtn.onclick = () => downloadBillTxt(p, unitPrice);
+            }
+
+            billModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('billModal'));
+            billModalInstance.show();
+        }
+
+        function downloadBillTxt(p, unitPrice) {
+            const content = [
+                '========================================',
+                '          MAXTER-TRAVEL - BILL QR        ',
+                '========================================',
+                `Ma giao dich : ${p.code}`,
+                `Thoi gian    : ${p.timeText}`,
+                p.customerName ? `Ho so        : ${p.customerName}` : null,
+                p.customerEmail ? `Gmail        : ${p.customerEmail}` : null,
+                `So CCCD      : ${p.cccd}`,
+                `So dien thoai: ${p.phone}`,
+                `Goi du lich  : ${p.tourTitle}`,
+                `Don gia      : ${formatVnd(unitPrice)}`,
+                `So khach     : ${p.guests}`,
+                `Tong tien    : ${formatVnd(p.total)}`,
+                `Trang thai   : ${p.status || 'Thanh cong (QR)'}`,
+                '========================================'
+            ].filter(Boolean).join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bill-${p.code}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearPaymentsHistory() {
+            payments.length = 0;
+            savePayments();
+            renderPaymentsTable();
+        }
+
+        function exportPaymentsCsv() {
+            if (!payments.length) return;
+            const rows = [['Thoi gian', 'Ma GD', 'Ho so', 'Gmail', 'So CCCD', 'So dien thoai', 'Goi du lich', 'So khach', 'Tong tien', 'Trang thai']];
+            payments.forEach((p) => rows.push([p.timeText, p.code, p.customerName || '', p.customerEmail || '', p.cccd, p.phone, p.tourTitle, p.guests, p.total, p.status]));
+            const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'lich-su-thanh-toan-qr-maxter-travel.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentProfile = currentProfile || { ...DEFAULT_PROFILE };
+            applyProfileToUi();
+
+            if (currentProfile.cccd) document.getElementById('cccdInput').value = currentProfile.cccd;
+            if (currentProfile.phone) document.getElementById('phoneInput').value = currentProfile.phone;
+
+            renderVietnamTourGrid();
+            renderPaymentsTable();
+        });
+    </script>
+</body>
+</html>
